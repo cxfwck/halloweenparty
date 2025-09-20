@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento PIX</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      text-align: center;
+      max-width: 350px;
+      width: 90%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 350px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    #qrcode img {
+      max-width: 200px;
+      max-height: 200px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .bottom-section {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Botão pulsando */
+    .copy-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+      50% { transform: scale(1.05); box-shadow: 0 6px 15px rgba(0,0,0,0.3); }
+      100% { transform: scale(1); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    }
+
+    .copy-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    #timer {
+      font-weight: bold;
+      font-size: 20px;
+      color: #ff4d4d;
+    }
+
+    #copyMsg {
+      color: green;
+      font-size: 14px;
+      height: 18px;
+    }
+
+    #reminder {
+      font-size: 14px;
+      color: #555;
+      text-align: center;
+      max-width: 300px;
+      font-weight: bold; /* negrito */
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Pagamento PIX</h1>
+  <div id="qrcode">
+    <img src="qrcode.jpg" alt="QR Code PIX">
+  </div>
+</div>
+
+<div class="bottom-section">
+  <button class="copy-btn" onclick="copyPix()">Copiar link PIX</button>
+  <div id="timer">10:00</div>
+  <p id="reminder">LEMBRE-SE: APÓS O PAGAMENTO, ENVIAR O COMPROVANTE A UM ADMIN.</p>
+  <p id="copyMsg"></p>
+</div>
+
+<script>
+  const pixLink = "70f1abb0-8ee1-4a57-bd24-2374c1a5ebb3";
+
+  function copyPix() {
+    navigator.clipboard.writeText(pixLink).then(() => {
+      document.getElementById("copyMsg").textContent = "Link copiado!";
+      setTimeout(() => document.getElementById("copyMsg").textContent = "", 2000);
+    });
+  }
+
+  let timeLeft = 10 * 60;
+  const timerEl = document.getElementById("timer");
+
+  function updateTimer() {
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+    timerEl.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+    if(timeLeft > 0) {
+      timeLeft--;
+    } else {
+      clearInterval(timerInterval);
+      timerEl.textContent = "Tempo esgotado!";
+    }
+  }
+
+  const timerInterval = setInterval(updateTimer, 1000);
+  updateTimer();
+</script>
+
+</body>
+</html>

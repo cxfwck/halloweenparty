@@ -1,0 +1,306 @@
+/* -------------------- Reset / Base -------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: #000;            /* fundo preto */
+    color: #fff;
+}
+
+/* -------------------- Layout Principal -------------------- */
+.hero {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url("../fundo.png") center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* -------------------- Navbar -------------------- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: relative;
+}
+
+.logo img {
+    height: 70px;
+    width: auto;
+    filter: drop-shadow(0 0 8px #ff6a00); /* glow laranja */
+}
+
+/* Menu links */
+nav ul {
+    display: flex;
+    gap: 25px;
+}
+nav ul li {
+    list-style: none;
+}
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+nav ul li a:hover {
+    color: #ff6a00;
+}
+
+/* Botão do grupo */
+.btn-grupo {
+    background: #ff6a00;
+    color: #000;
+    padding: 10px 28px;
+    border-radius: 25px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.3s;
+}
+.btn-grupo:hover {
+    background: #ffa640;
+    transform: scale(1.05);
+}
+
+/* -------------------- Conteúdo central (se usar) -------------------- */
+.conteudo {
+    text-align: center;
+    padding: 90px;
+}
+.conteudo h1 {
+    font-size: 48px;
+    color: #ff6a00;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(255,106,0,0.6);
+}
+.conteudo p {
+    color: #ddd;
+    font-size: 18px;
+}
+
+/* -------------------- Footer -------------------- */
+footer {
+    text-align: center;
+    padding: 15px 10px;
+    background: rgba(0,0,0,0.75);
+}
+footer p {
+    font-size: 14px;
+    color: #aaa;
+}
+footer .social {
+    margin-bottom: 10px;
+}
+footer .social a {
+    margin: 0 12px;
+    display: inline-block;
+    transition: transform 0.3s;
+}
+footer .social a img {
+    width: 30px;
+    height: 30px;
+    filter: brightness(0) invert(1); /* brancos */
+}
+footer .social a:hover {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 6px #ff6a00);
+}
+
+/* -------------------- Menu Hambúrguer Mobile -------------------- */
+.menu-toggle {
+    display: none;
+    font-size: 30px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* -------------------- Responsivo -------------------- */
+@media (max-width: 768px) {
+    .logo img { height: 55px; }
+
+    /* Esconde menu normal e mostra o risquinho */
+    nav ul {
+        flex-direction: column;
+        background: rgba(0,0,0,0.95);
+        position: absolute;
+        top: 70px;
+        right: 8%;
+        padding: 30px;
+        border-radius: 10px;
+        display: none;
+    }
+    nav ul.active {
+        display: flex;
+    }
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Botão fixo na base */
+    .btn-grupo {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        text-align: center;
+    }
+
+    .conteudo h1 { font-size: 32px; }
+    .conteudo p  { font-size: 16px; }
+}
+/* Imagem central com animação pulsante */
+.dj-foto {
+    max-width: 300px;     /* tamanho máximo no desktop */
+    width: 60%;           /* responde ao tamanho da tela */
+    margin-top: 20px;
+    animation: pulse 3s ease-in-out infinite;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Animação de pulsar */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+/* Ajuste para mobile */
+@media (max-width: 768px) {
+    .dj-foto {
+        max-width: 200px;
+        width: 70%;
+        text-align: center;
+        padding-top: 20px;  
+        margin-top: -10px;
+    }
+        .conteudo {
+        padding-top: 0; 
+}
+}
+.conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;      /* centraliza horizontal */
+    justify-content: center;  /* centraliza vertical */
+    min-height: 100vh;        /* ocupa a altura inteira */
+    text-align: center;
+}
+@media (max-width: 768px) {
+    .logo img {
+        height: 55px;  /* ajuste de tamanho se desejar */
+    }
+    .dj-foto {
+        max-width: 200px;
+        width: 70%;
+        margin-top: -10px; /* opcional se quiser subir um pouco */
+    }
+}
+
+/* Remove rolagem */
+html, body {
+    height: 100%;
+    overflow: hidden;   /* impede scroll vertical e horizontal */
+}
+
+/* Seção principal ocupa a tela inteira */
+.hero {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* mantém nav em cima e footer em baixo */
+}
+.conteudo {
+    min-height: 100vh;         /* ocupa a altura da tela */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   /* centraliza verticalmente */
+    align-items: center;       /* centraliza horizontalmente */
+}
+/* Ajuste para PC */
+.dj-foto {
+    max-width: 220px; /* menor que antes */
+    width: 50%;       /* proporcional à tela */
+    margin-top: 20px;
+    animation: pulse 3s ease-in-out infinite;
+}
+
+.dj-texto {
+    max-width: 600px; /* menor largura para PC */
+    margin-top: 20px;
+    padding: 20px 15px;
+}
+
+.dj-texto h1 {
+    font-size: 28px; /* menor que antes */
+}
+
+.dj-texto p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+@media (max-width: 768px) {
+    .dj-foto {
+        max-width: 150px;  /* menor que antes */
+        width: 60%;        /* proporcional à tela */
+        margin-top: 10px;
+    }
+
+    .dj-texto {
+        max-width: 90%;    /* ocupa menos largura da tela */
+        padding: 15px 10px; 
+        margin-top: 15px;
+    }
+
+    .dj-texto h1 {
+        font-size: 24px;  /* texto menor para mobile */
+    }
+
+    .dj-texto p {
+        font-size: 14px;  /* parágrafos menores */
+        line-height: 1.4;
+    }
+}
+/* Imagem do DJ */
+.dj-foto {
+    max-width: 180px;   /* menor no desktop */
+    width: 40%;         /* proporcional à tela */
+    margin-top: 20px;
+    animation: pulse 3s ease-in-out infinite;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Animação de pulsar */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06); /* leve pulsação */
+    }
+}
+
+/* Ajuste para mobile */
+@media (max-width: 768px) {
+    .dj-foto {
+        max-width: 130px;   /* menor que no desktop */
+        width: 60%;
+        margin-top: 10px;
+    }
+}

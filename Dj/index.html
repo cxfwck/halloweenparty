@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DJ - Halloween Party 2.5</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Estilo extra para o texto do DJ */
+    .dj-texto {
+      max-width: 700px;
+      margin-top: 30px;
+      text-align: center;
+      background: rgba(0,0,0,0.6); /* fundo semitransparente */
+      padding: 25px 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,106,0,0.4);
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .dj-texto h1 {
+      color: #ff6a00;
+      text-shadow: 0 0 10px rgba(255,106,0,0.6);
+      margin-bottom: 15px;
+      font-size: 32px;
+    }
+
+    .dj-texto p {
+      color: #ddd;
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .dj-texto a {
+      color: #ff6a00;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .dj-texto a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <nav>
+      <a href="../index.html" class="logo">
+        <img src="../caveirinha.png" alt="Logo Caveira">
+      </a>
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+      <ul id="menu">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="#">DJ</a></li>
+      </ul>
+    </nav>
+
+    <div class="conteudo">
+      <!-- Foto do DJ -->
+      <img src="./foto-dj.jpg" alt="DJ Zeta" class="dj-foto">
+
+      <!-- Texto informativo -->
+      <div class="dj-texto">
+        <h1>🎧 CONTRATE DJ Zeta para o seu evento! 🎶</h1>
+        <p>
+          Com uma carreira consolidada na cena musical, DJ Zeta é conhecido por suas performances energéticas 
+          e por criar atmosferas inesquecíveis em festas e eventos. Seu estilo musical é uma fusão única de ritmos, 
+          garantindo que a pista de dança esteja sempre cheia.
+        </p>
+        <p>📲 Contato para reservas: <strong>+55 (21)98445-0935</strong></p>
+        <p>
+          Para acompanhar seu trabalho e ficar por dentro das novidades, siga DJ Zeta no Instagram: 
+          <a href="https://www.instagram.com/djzetailhaoficial/" target="_blank">@djzetailhaoficial</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

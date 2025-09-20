@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festa de Halloween - Bebidas</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Video de fundo */
+    .video-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      z-index: -1;
+      object-fit: cover;
+      filter: brightness(0.4);
+    }
+
+    /* Conteúdo por cima do vídeo */
+    .content {
+      position: relative;
+      z-index: 1;
+      padding: 20px;
+      color: #fff;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3em;
+      color: #ff4c4c;
+      text-shadow: 3px 3px #000, 0 0 10px #ff6600;
+      animation: flicker 2s infinite;
+      margin-bottom: 30px;
+    }
+
+    @keyframes flicker {
+      0%,19%,21%,23%,25%,54%,56%,100% { opacity: 1; }
+      20%,22%,24%,55% { opacity: 0.4; }
+    }
+
+    .cardapio {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .categoria {
+      background-color: rgba(0,0,0,0.7);
+      border: 2px solid #ff4c4c;
+      border-radius: 15px;
+      padding: 20px;
+      width: 250px;
+      text-align: center;
+      transition: transform 0.3s;
+      animation: pulse 2s infinite;
+    }
+
+    .categoria:hover {
+      transform: scale(1.1) rotate(-2deg);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .categoria h2 {
+      color: #ffcc00;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px #000;
+    }
+
+    .categoria ul {
+      list-style: none;
+    }
+
+    .categoria ul li {
+      padding: 5px 0;
+      font-size: 1.1em;
+      transition: color 0.5s;
+    }
+
+    .categoria ul li:hover {
+      color: #ff6600;
+      text-shadow: 0 0 10px #ff6600;
+    }
+
+    .preco {
+      color: #ff4c4c;
+      font-weight: bold;
+      text-shadow: 1px 1px #000, 0 0 5px #ff3300;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      0% { text-shadow: 1px 1px #000, 0 0 5px #ff3300; }
+      100% { text-shadow: 2px 2px #000, 0 0 20px #ff3300; }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 1.1em;
+      color: #ccc;
+      text-shadow: 1px 1px #000;
+    }
+
+    /* Responsivo */
+    @media (max-width: 600px) {
+      .cardapio {
+        flex-direction: column;
+        align-items: center;
+      }
+      .categoria {
+        width: 90%;
+      }
+      .video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* garante que o vídeo cubra toda a tela */
+  z-index: -1;
+  filter: brightness(0.4); /* escurece o vídeo para facilitar leitura */
+}
+
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Vídeo de fundo -->
+  <video class="video-bg" autoplay muted loop>
+    <source src="halloween-bg.mp4" type="video/mp4">
+    Seu navegador não suporta vídeo de fundo.
+  </video>
+
+  <div class="content">
+    <header>
+      <h1>🎃 Bebidas de Halloween 🎃</h1>
+    </header>
+
+    <div class="cardapio">
+      <div class="categoria">
+        <h2>Copão Energético</h2>
+        <ul>
+          <li>700ml: <span class="preco">R$10,00</span></li>
+          <li>500ml: <span class="preco">R$5,00</span></li>
+          <li>Água: <span class="preco">R$2,50</span></li>
+        </ul>
+      </div>
+
+      <div class="categoria">
+        <h2>Copão 500ml</h2>
+        <ul>
+          <li>Whisky: <span class="preco">R$15,00</span></li>
+          <li>Vodka: <span class="preco">R$10,00</span></li>
+        </ul>
+      </div>
+
+      <div class="categoria">
+        <h2>Copão 700ml</h2>
+        <ul>
+          <li>Whisky: <span class="preco">R$20,00</span></li>
+          <li>Vodka: <span class="preco">R$15,00</span></li>
+        </ul>
+      </div>
+
+      <div class="categoria">
+        <h2>Shots - Promoção</h2>
+        <ul>
+          <li>3 shots de Bananinha: <span class="preco">R$15,00</span></li>
+          <li>3 shots de Vodka: <span class="preco">R$10,00</span></li>
+          <li>Skol Beats: <span class="preco">R$10,00</span></li>
+          <li>Ice: <span class="preco">R$7,00</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <p>Divirta-se e cuidado com os fantasmas! 👻🕸️</p>
+    </footer>
+  </div>
+
+</body>
+</html>

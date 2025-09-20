@@ -1,0 +1,310 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.hero{
+    height: 100vh;
+    width: 100%;
+    background-image: linear-gradient(rgba(0,0,0,0.6) ,rgba(0,0,0,0.6)) , url(fundo.png);
+    background-size: cover;
+    background-position: center;
+}
+
+nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 10%;
+    position: relative;
+}
+
+.logo{
+    color: aliceblue;
+    font-size: 28px;
+}
+
+nav ul{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav ul li{
+    list-style: none;
+}
+
+nav ul li a{
+    color: aliceblue;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover{
+    color: brown;
+    transition: .3s;
+}
+
+.btn-grupo {
+    display: inline-block;
+    background: red;
+    padding: 12px 30px;
+    border-radius: 30px;
+    color: aliceblue;
+    font-weight: bold;
+    font-size: 15px;
+    transition: .4s;
+    text-decoration: none;
+}
+.btn-grupo:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+span{
+    color: rgba(255, 0, 0, 0.842);
+}
+
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+}
+
+
+@media (max-width: 768px) {
+    nav {
+        flex-wrap: wrap;
+    }
+
+    nav ul {
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 10%;
+        background: rgba(0,0,0,0.9);
+        padding: 15px;
+        border-radius: 10px;
+        display: none;
+    }
+
+    nav ul.active {
+        display: flex; 
+    }
+
+    .menu-toggle {
+        display: block; 
+    }
+
+    .btn-grupo {
+        margin-top: 10px;
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    margin-top: 40px;
+}
+
+footer .social {
+    margin-bottom: 10px;
+}
+
+footer .social a {
+    margin: 0 10px;
+    display: inline-block;
+    transition: transform 0.3s;
+}
+
+footer .social a img {
+    width: 35px;
+    height: 35px;
+    filter: brightness(0) invert(1); 
+}
+
+footer .social a:hover {
+    transform: scale(1.2);
+}
+@media (max-width: 768px) {
+    .btn-grupo {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000;
+        width: 80%;
+        text-align: center;
+    }
+}
+.logo img {
+    height: 70px;
+    width: auto;
+}
+@media (max-width: 768px) {
+    .logo img {
+        height: 60px;
+    }
+}
+footer .social a img {
+    width: 35px;
+    height: 35px;
+}
+body, html {
+    height: 100%;
+    overflow: hidden; 
+}
+/* Botão estilo pagamento / destaque */
+.btn-pagamento {
+    display: inline-block;
+    background: #ff6a00;           /* laranja */
+    color: #000;                   /* texto preto */
+    font-weight: 700;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255,106,0,0.4);
+}
+
+.btn-pagamento:hover {
+    background: #ffa640;
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(255,106,0,0.5);
+}
+
+/* Versão mobile (fixo na parte inferior) */
+@media (max-width: 768px) {
+    .btn-pagamento {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        text-align: center;
+    }
+}
+/* Botão estilo pagamento / destaque */
+.btn-grupo {
+    display: inline-block;
+    background: #ff6a00;           /* laranja */
+    color: #000;                   /* texto preto */
+    font-weight: 700;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255,106,0,0.4);
+}
+
+.btn-grupo:hover {
+    background: #ffa640;
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(255,106,0,0.5);
+}
+
+/* Mobile: botão fixo na base */
+@media (max-width: 768px) {
+    .btn-grupo {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        text-align: center;
+    }
+
+    nav ul {
+        flex-direction: column;
+        background: rgba(0,0,0,0.95);
+        position: absolute;
+        top: 70px;
+        right: 8%;
+        padding: 30px;
+        border-radius: 10px;
+        display: none;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+        font-size: 30px;
+        color: #fff;
+        cursor: pointer;
+    }
+}
+/* Botão estilo pagamento / destaque */
+.btn-pagamento {
+    display: inline-block;
+    background: #ff6a00;           /* laranja */
+    color: #000;                   /* texto preto */
+    font-weight: 700;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255,106,0,0.4);
+}
+
+.btn-pagamento:hover {
+    background: #ffa640;
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(255,106,0,0.5);
+}
+
+/* Versão mobile (fixo na parte inferior) */
+@media (max-width: 768px) {
+    .btn-pagamento {
+        position: fixed;
+        bottom: 70px;  /* ligeiramente acima do botão "Entre no Grupo" */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        text-align: center;
+        z-index: 1000;
+    }
+}
+/* Container dos botões no nav */
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;  /* distância entre os botões */
+}
+
+/* Apenas para mobile, deixar o botão fixo e stackado */
+@media (max-width: 768px) {
+    .nav-buttons {
+        flex-direction: column; /* vertical no mobile */
+        width: 100%;
+    }
+    
+    .btn-pagamento {
+        position: fixed;
+        bottom: 90px; /* acima do "Entre no Grupo" */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        text-align: center;
+    }
+
+    .btn-grupo {
+        bottom: 20px; /* botão do grupo */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        position: fixed;
+        text-align: center;
+        z-index: 1000;
+    }
+}
